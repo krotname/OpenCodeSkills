@@ -12,3 +12,5 @@ description: "Use when a user asks to debug or fix failing GitHub PR checks that
 Разделы: Overview; Inputs; Quick start; Workflow; Bundled Resources; scripts/inspect_pr_checks.py.
 
 Пути `scripts/`, `references/` и ресурсов в командах относятся к корню этого навыка, а не к каталогу открытой справки. Выбирай только нужные текущему действию helpers.
+
+Перед исправлением PR проверь все страницы reviewThreads через gh api graphql с pageInfo и endCursor. Отбери isResolved=false, отметь устаревшие обсуждения, сверь путь и текущий head. Не отвечай и не закрывай обсуждения автоматически. Применяй пороги серьёзности из общих правил.
