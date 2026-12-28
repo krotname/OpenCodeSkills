@@ -1,6 +1,6 @@
 ---
 name: "gh-fix-ci"
-description: "Use when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, identify the cause, and complete authorized fixes through tests, PR, required CI and merge. Respect requests limited to analysis or drafts. Treat external providers (for example Buildkite) as out of scope and report only the details URL."
+description: "GitHub Actions: проверка или исправление упавшего CI в PR через gh. Для сторонних систем только ссылка."
 ---
 
 # Fix failing GitHub Actions checks
