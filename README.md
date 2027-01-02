@@ -6,7 +6,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-16a34a?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Git worktrees](https://img.shields.io/badge/Git-isolated_worktrees-f59e0b?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/docs/git-worktree)
 
-Запускайте независимые задачи OpenCode в отдельных Git worktree и проверяйте результаты перед объединением изменений. В набор входят три штатных навыка и stdio MCP-сервер: он ограничивает параллельную работу и возвращает статус, код завершения, stdout и stderr каждой задачи.
+Запускайте независимые задачи OpenCode в отдельных Git worktree и проверяйте результаты перед объединением изменений. В набор входят шесть штатных навыков и stdio MCP-сервер: он ограничивает параллельную работу и возвращает статус, код завершения, stdout и stderr каждой задачи.
 
 **Быстрый переход:** [Установка](#быстрый-старт) · [Навыки](#навыки) · [Настройка MCP](mcp/opencode-subagents/README.md) · [Пример двух задач](examples/parallel-demo.mjs) · [English](README.en.md)
 
@@ -24,10 +24,17 @@
 | [Параллельные агенты](opencode-parallel-agents/SKILL.md) | Разделение задач, сбор результатов и объединение проверенных изменений |
 | [Вызовы PowerShell](powershell-invocation/SKILL.md) | Аргументы и Unicode при работе через PowerShell, SSH и WinRM |
 | [Разбор GitHub CI](gh-fix-ci/SKILL.md) | Поиск причины упавшей проверки GitHub Actions |
+| [Проверка реестра](registry-manager/SKILL.md) | Проверить, что изменилось только нужное поле записи CSV |
+| [Архив сканов](archive-source-documents/SKILL.md) | Найти пропущенные листы, повторы и лишние файлы до OCR |
+| [Документ в PDF](use-libreoffice/SKILL.md) | Создать PDF в отдельном профиле LibreOffice и проверить число страниц |
 | [MCP-сервер OpenCode](mcp/opencode-subagents/README.md) | `spawn`, `wait`, `result`, `cancel`; отдельные Git-ветки |
 | [Auto-approve safety prompts](auto-approve-safety-prompts/README.md) | Автоматическое подтверждение ограниченного списка безопасных команд OpenCode |
 
 ## Быстрый старт
+
+**Попробовать без OpenCode.** Скачайте репозиторий и выполните в его корне `python scripts/test_portable.py` (Python 3.10+). В тестах есть реестр на 50 000 строк, пропущенный оборот листа и PDF от прошлого запуска. Для ручной проверки конвертации нужны LibreOffice и qpdf. Примеры команд есть в каждом из трёх навыков.
+
+**Для параллельных задач**
 
 Нужны **Node.js 22+**, **Git**, **OpenCode CLI** и авторизованный провайдер, который поддерживает модель сервера. Для разбора CI также нужны **Python 3.10+** и авторизованный **GitHub CLI (`gh`)**.
 
@@ -36,7 +43,7 @@
 ```sh
 git clone https://github.com/krotname/OpenCodeSkills.git
 mkdir -p .opencode/skills
-cp -R OpenCodeSkills/opencode-parallel-agents OpenCodeSkills/powershell-invocation OpenCodeSkills/gh-fix-ci .opencode/skills/
+cp -R OpenCodeSkills/opencode-parallel-agents OpenCodeSkills/powershell-invocation OpenCodeSkills/gh-fix-ci OpenCodeSkills/registry-manager OpenCodeSkills/archive-source-documents OpenCodeSkills/use-libreoffice .opencode/skills/
 node OpenCodeSkills/scripts/verify.mjs
 ```
 
@@ -46,7 +53,7 @@ node OpenCodeSkills/scripts/verify.mjs
 ```powershell
 git clone https://github.com/krotname/OpenCodeSkills.git
 New-Item -ItemType Directory -Path .opencode/skills -Force | Out-Null
-Copy-Item -Recurse -Path OpenCodeSkills/opencode-parallel-agents, OpenCodeSkills/powershell-invocation, OpenCodeSkills/gh-fix-ci -Destination .opencode/skills
+Copy-Item -Recurse -Path OpenCodeSkills/opencode-parallel-agents, OpenCodeSkills/powershell-invocation, OpenCodeSkills/gh-fix-ci, OpenCodeSkills/registry-manager, OpenCodeSkills/archive-source-documents, OpenCodeSkills/use-libreoffice -Destination .opencode/skills
 node OpenCodeSkills/scripts/verify.mjs
 ```
 
