@@ -6,7 +6,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-16a34a?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Git worktrees](https://img.shields.io/badge/Git-isolated_worktrees-f59e0b?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/docs/git-worktree)
 
-Run independent OpenCode tasks in separate Git worktrees and collect verifiable results before combining their changes. The toolkit includes three native skills and a stdio MCP server that limits concurrency and returns each task's status, exit code, stdout and stderr.
+Run independent OpenCode tasks in separate Git worktrees and collect verifiable results before combining their changes. The toolkit includes six native skills and a stdio MCP server that limits concurrency and returns each task's status, exit code, stdout and stderr.
 
 **Start here:** [Quick start](#quick-start) · [Skills](#skills) · [MCP setup](mcp/opencode-subagents/README.md) · [Parallel example](examples/parallel-demo.mjs) · [Русский](README.md)
 
@@ -24,10 +24,17 @@ Run independent OpenCode tasks in separate Git worktrees and collect verifiable 
 | [Parallel agents](opencode-parallel-agents/SKILL.md) | Split independent tasks, collect results and integrate inspected changes |
 | [PowerShell invocation](powershell-invocation/SKILL.md) | Preserve arguments and Unicode across PowerShell, SSH and WinRM |
 | [GitHub CI debugging](gh-fix-ci/SKILL.md) | Read failed GitHub Actions checks and find the relevant failure |
+| [Verify a registry edit](registry-manager/SKILL.md) | Verify exactly one field changed by stable ID in a CSV |
+| [Audit a scan archive](archive-source-documents/SKILL.md) | Find missing pages, duplicates and unexpected files before OCR |
+| [Render an office file](use-libreoffice/SKILL.md) | Render with an isolated LibreOffice profile and verify the PDF page count |
 | [OpenCode MCP server](mcp/opencode-subagents/README.md) | `spawn`, `wait`, `result`, `cancel`; isolated Git branches |
 | [Safe permission prompts](auto-approve-safety-prompts/README.md) | Automatically approve a small set of read-only shell requests in OpenCode v2 |
 
 ## Quick start
+
+**Try it without OpenCode.** Download the repository and run `python scripts/test_portable.py` from its root (Python 3.10+). The tests cover a 50,000-row registry, a missing reverse page and a stale PDF. The real conversion example requires LibreOffice and qpdf. Each of the three skills includes a runnable example.
+
+**For parallel tasks**
 
 Requirements: **Node.js 22+**, **Git**, the **OpenCode CLI** and an authenticated provider that supports the server's configured model. The CI debugging skill also needs **Python 3.10+** and authenticated **GitHub CLI (`gh`)**.
 
@@ -36,7 +43,7 @@ Run these commands from the project that will receive the skills:
 ```sh
 git clone https://github.com/krotname/OpenCodeSkills.git
 mkdir -p .opencode/skills
-cp -R OpenCodeSkills/opencode-parallel-agents OpenCodeSkills/powershell-invocation OpenCodeSkills/gh-fix-ci .opencode/skills/
+cp -R OpenCodeSkills/opencode-parallel-agents OpenCodeSkills/powershell-invocation OpenCodeSkills/gh-fix-ci OpenCodeSkills/registry-manager OpenCodeSkills/archive-source-documents OpenCodeSkills/use-libreoffice .opencode/skills/
 node OpenCodeSkills/scripts/verify.mjs
 ```
 
@@ -46,7 +53,7 @@ node OpenCodeSkills/scripts/verify.mjs
 ```powershell
 git clone https://github.com/krotname/OpenCodeSkills.git
 New-Item -ItemType Directory -Path .opencode/skills -Force | Out-Null
-Copy-Item -Recurse -Path OpenCodeSkills/opencode-parallel-agents, OpenCodeSkills/powershell-invocation, OpenCodeSkills/gh-fix-ci -Destination .opencode/skills
+Copy-Item -Recurse -Path OpenCodeSkills/opencode-parallel-agents, OpenCodeSkills/powershell-invocation, OpenCodeSkills/gh-fix-ci, OpenCodeSkills/registry-manager, OpenCodeSkills/archive-source-documents, OpenCodeSkills/use-libreoffice -Destination .opencode/skills
 node OpenCodeSkills/scripts/verify.mjs
 ```
 
